@@ -1,0 +1,27 @@
+{
+  "name": "sql-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MySQL 智能 SQL 编辑器 - 基于 ANTLR 的语法解析与补全",
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./packages/**\" dev",
+    "build": "pnpm --recursive --filter \"./packages/**\" build",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "lint": "eslint . --ext .ts,.tsx",
+    "type-check": "pnpm --recursive --filter \"./packages/**\" type-check"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vitest/ui": "^1.0.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2",
+    "vitest": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
