@@ -1,7 +1,7 @@
 {
   "name": "@sql-pilot/mysql-antlr",
   "version": "0.1.0",
-  "description": "MySQL ANTLR 语法定义与生成的 parser/lexer",
+  "description": "MySQL ANTLR Parser - 使用 dt-sql-parser 的成熟语法定义",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

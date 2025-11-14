@@ -3,6 +3,8 @@
  */
 
 import type { ParserError } from '@sql-pilot/shared';
+import { createLexer, createParser } from '@sql-pilot/mysql-antlr';
+import antlr4 from 'antlr4';
 
 /**
  * 解析结果
@@ -72,11 +74,7 @@ class CustomErrorListener {
  * @returns 解析结果
  */
 export function parseSQL(sql: string): ParseResult {
-  // 动态导入以避免在未生成 parser 时的类型错误
-  const { createLexer, createParser } = require('@sql-pilot/mysql-antlr');
-
   const lexer = createLexer(sql);
-  const antlr4 = require('antlr4');
   const tokens = new antlr4.CommonTokenStream(lexer);
   const parser = createParser(sql);
 
@@ -85,8 +83,8 @@ export function parseSQL(sql: string): ParseResult {
   parser.removeErrorListeners();
   parser.addErrorListener(errorListener);
 
-  // 解析（从 root 规则开始）
-  const tree = parser.root();
+  // 解析（从 program 规则开始 - dt-sql-parser 的语法根规则）
+  const tree = parser.program();
 
   return {
     tree,
