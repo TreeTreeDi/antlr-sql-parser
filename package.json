@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "pnpm --parallel --filter \"./packages/**\" dev",
     "build": "pnpm --recursive --filter \"./packages/**\" build",
+    "build:watch": "pnpm dev",
     "test": "vitest",
     "test:ui": "vitest --ui",
+    "test:run": "vitest run",
     "lint": "eslint . --ext .ts,.tsx",
     "type-check": "pnpm --recursive --filter \"./packages/**\" type-check"
   },

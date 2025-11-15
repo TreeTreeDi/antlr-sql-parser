@@ -39,9 +39,9 @@ describe('computeClause', () => {
   });
 
   it('应该识别 JOIN ON 子句', () => {
-    const sql = 'SELECT * FROM users u JOIN orders o ON u.id = o.us';
+    const sql = 'SELECT * FROM users u JOIN orders o ON u.id = o.user_id';
     const result = parseSQL(sql);
-    const offset = 51; // 光标在 "o.us" 的 "us" 后
+    const offset = 48; // 光标在 "o.u" 后
     const node = findNodeByOffset(result.tree, offset);
 
     const clause = computeClause(node);

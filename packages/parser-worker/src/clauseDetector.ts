@@ -29,29 +29,42 @@ export function computeClause(node: any): SqlClause {
       return 'SELECT';
     }
 
-    // FROM 子句（表选择区域）
-    if (name.includes('FromClause') || name.includes('tableSource')) {
-      // 但如果在 JOIN 部分，则属于 FROM（表选择）
+    // WHERE 子句 - dt-sql-parser 中 WHERE 是 FromClause 的一部分
+    // 需要检查是否在 whereExpr 标记的表达式中
+    if (name.includes('FromClause')) {
+      // 检查父节点的 whereExpr 属性
+      if (current.whereExpr) {
+        // 检查当前节点是否在 whereExpr 子树中
+        let checkNode: any = node;
+        while (checkNode && checkNode !== current) {
+          if (checkNode === current.whereExpr) {
+            return 'WHERE';
+          }
+          checkNode = checkNode.parentCtx;
+        }
+      }
+
+      // 如果不在 whereExpr 中，检查是否在 JOIN 部分
       const joinParent = findParentNode(current, ['joinPart', 'JoinPart']);
       if (!joinParent) {
         return 'FROM';
       }
     }
 
-    // JOIN ON 子句
-    if (name.includes('joinPart') || name.includes('JoinPart')) {
-      // 检查是否在 ON 表达式中
-      const expressionParent = findParentNode(current, ['expression', 'Expression']);
-      if (expressionParent) {
-        return 'JOIN_ON';
-      }
-      // 在 JOIN 关键字后的表名位置
+    // FROM 子句（表选择区域）
+    if (name.includes('tableSource')) {
       return 'FROM';
     }
 
-    // WHERE 子句
-    if (name.includes('whereClause') || name.includes('WhereClause')) {
-      return 'WHERE';
+    // JOIN ON 子句 - dt-sql-parser 使用 JoinSpec 表示 ON 条件
+    if (name.includes('JoinSpec')) {
+      return 'JOIN_ON';
+    }
+
+    // JOIN 表名位置（JOIN 关键字后的表）
+    if (name.includes('InnerJoin') || name.includes('OuterJoin') || name.includes('NaturalJoin')) {
+      // 如果不在 JoinSpec 中，说明在表名位置
+      return 'FROM';
     }
 
     // GROUP BY 子句

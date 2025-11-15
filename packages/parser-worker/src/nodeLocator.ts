@@ -76,16 +76,26 @@ export function findNodeByOffset(tree: any, offset: number): any {
 /**
  * 获取光标前的 token 前缀
  *
+ * 用于自动补全场景，返回用户当前正在输入的文本片段。
+ * 遇到点号时，只返回点号后面的部分（用于列名补全）。
+ *
+ * 示例：
+ * - 'SELECT u.na|' -> 'na'
+ * - 'SELECT na|' -> 'na'
+ * - 'WHERE id=1|' -> '1'
+ * - 'SELECT |' -> ''
+ *
  * @param sql SQL 语句
  * @param offset 光标位置
- * @returns token 前缀
+ * @returns token 前缀（不包含表名/别名前缀）
  */
 export function getTokenPrefix(sql: string, offset: number): string {
   if (offset === 0) return '';
 
-  // 向前查找到空白符或特殊字符
+  // 向前查找到空白符、点号或特殊字符
   let start = offset - 1;
-  const separators = /[\s,()=<>!+\-*/;]/;
+  // 添加点号 . 到分隔符列表，确保 'u.na' 只返回 'na'
+  const separators = /[\s,()=<>!+\-*/;.]/;
 
   while (start >= 0 && !separators.test(sql[start])) {
     start--;

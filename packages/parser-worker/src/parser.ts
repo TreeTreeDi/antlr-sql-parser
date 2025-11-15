@@ -24,6 +24,7 @@ export interface ParseResult {
 
 /**
  * 自定义错误监听器
+ * 实现 ANTLR ErrorListener 的完整接口
  */
 class CustomErrorListener {
   errors: ParserError[] = [];
@@ -44,6 +45,30 @@ class CustomErrorListener {
       endColumn: column + 1,
       severity: 'error',
     });
+  }
+
+  /**
+   * 报告歧义（可选方法）
+   * 当 parser 发现语法歧义时调用
+   */
+  reportAmbiguity(): void {
+    // 静默处理，不记录歧义警告
+  }
+
+  /**
+   * 报告尝试完整上下文解析（可选方法）
+   * 当 parser 需要使用完整上下文来解决歧义时调用
+   */
+  reportAttemptingFullContext(): void {
+    // 静默处理，不记录此类警告
+  }
+
+  /**
+   * 报告上下文敏感性（可选方法）
+   * 当 parser 检测到上下文敏感的语法时调用
+   */
+  reportContextSensitivity(): void {
+    // 静默处理，不记录此类警告
   }
 
   /**
